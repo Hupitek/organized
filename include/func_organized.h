@@ -1,0 +1,16 @@
+/*
+** EPITECH PROJECT, 2026
+** organized
+** File description:
+** func_organized
+*/
+
+#ifndef FUNC_ORGANIZED_H_
+    #define FUNC_ORGANIZED_H_
+    #include "struct_linked_list.h"
+
+linked_list_t *create_node(char *type, char *name, int id);
+void put_back(linked_list_t **begin, char *type, char *name, int id);
+void display_list(linked_list_t *begin);
+
+#endif /* !FUNC_ORGANIZED_H_ */

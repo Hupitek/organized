@@ -1,3 +1,5 @@
-bootstrap
-*.o
+obj
 organized
+test_perso
+*.o
+libmy.a
