@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "struct_linked_list.h"
+#include "func_organized.h"
 
 void put_back(linked_list_t **begin, char *type, char *name, int id)
 {

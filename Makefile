@@ -13,9 +13,23 @@ LDFLAGS  = 	-Llib/my
 
 LDLIBS   = 	-lmy
 
-SRC 	=	src/organized.c
+SRC 	=	src/organized.c	\
+			src/create/create_node.c	\
+			src/create/put_back.c	\
+			src/destroy/destroy_first.c	\
+			src/destroy/destroy_back.c	\
+			src/action/display_list.c	\
+			src/action/len_list.c	\
+			src/action/find_higher_id.c	\
 
-TEST_SRC	=	src/organized.c
+TEST_SRC	=	src/organized.c	\
+				src/create/create_node.c	\
+				src/create/put_back.c	\
+				src/destroy/destroy_first.c	\
+				src/destroy/destroy_back.c	\
+				src/action/display_list.c	\
+				src/action/len_list.c	\
+				src/action/find_higher_id.c	\
 
 OBJ_DIR	=	obj
 

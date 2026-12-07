@@ -12,5 +12,9 @@
 linked_list_t *create_node(char *type, char *name, int id);
 void put_back(linked_list_t **begin, char *type, char *name, int id);
 void display_list(linked_list_t *begin);
+int len_list(linked_list_t *begin);
+int find_higher_id(linked_list_t *begin);
+void destroy_first(linked_list_t **begin);
+void destroy_back(linked_list_t **begin);
 
 #endif /* !FUNC_ORGANIZED_H_ */
