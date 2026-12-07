@@ -22,8 +22,7 @@ int organized(void)
     put_back(&list, "SENSOR", "thermal sensor", 2);
     put_back(&list, "DEVICES", "radios", 3);
     display_list(list);
-    destroy_first(&list);
-    destroy_back(&list);
+    destroy_in_list(&list, 2);
     printf("test\n");
     display_list(list);
     return SUCCESS_EXIT;

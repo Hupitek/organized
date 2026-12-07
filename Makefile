@@ -18,6 +18,7 @@ SRC 	=	src/organized.c	\
 			src/create/put_back.c	\
 			src/destroy/destroy_first.c	\
 			src/destroy/destroy_back.c	\
+			src/destroy/destroy_in_list.c	\
 			src/action/display_list.c	\
 			src/action/len_list.c	\
 			src/action/find_higher_id.c	\
@@ -27,6 +28,7 @@ TEST_SRC	=	src/organized.c	\
 				src/create/put_back.c	\
 				src/destroy/destroy_first.c	\
 				src/destroy/destroy_back.c	\
+				src/destroy/destroy_in_list.c	\
 				src/action/display_list.c	\
 				src/action/len_list.c	\
 				src/action/find_higher_id.c	\
