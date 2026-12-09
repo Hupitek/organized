@@ -19,12 +19,16 @@ int organized(void)
 
     orga.list = NULL;
     orga.id = 0;
-    workshop_shell(&orga);
+    if (workshop_shell(&orga) == ERROR_EXIT)
+        return ERROR_EXIT;
+    while (orga.list != NULL)
+        destroy_back(&orga.list);
     return SUCCESS_EXIT;
 }
 
 int main(void)
 {
-    organized();
-    return 0;
+    if (organized() == ERROR_EXIT)
+        return ERROR_EXIT;
+    return SUCCESS_EXIT;
 }
