@@ -60,6 +60,7 @@ SRC	=	my_compute_power_rec.c		\
 		mini_printf.c		\
 		my_putstr_error.c	\
 		my_strcharlen.c	\
+		my_array_len.c	\
 
 OBJ_DIR	=	obj
 

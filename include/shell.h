@@ -7,12 +7,13 @@
 
 #ifndef SHELL_H
     #define SHELL_H
+    #include "struct_organized.h"
 
 // To be implemented
-int add(void *data, char **args);
-int del(void *data, char **args);
-int sort(void *data, char **args);
-int disp(void *data, char **args);
+int add(organized_t *orga, char **args);
+int del(organized_t *orga, char **args);
+int sort(organized_t *orga, char **args);
+int disp(organized_t *orga, char **args);
 
 // Already implemented
 int workshop_shell(void *data);

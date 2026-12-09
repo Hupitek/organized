@@ -9,9 +9,9 @@ CC	= 	 clang
 
 CFLAGS 	=	-Iinclude/
 
-LDFLAGS  = 	-Llib/my
+LDFLAGS  = 	-Llib/my -L./libshell
 
-LDLIBS   = 	-lmy
+LDLIBS   = 	-lmy -lshell
 
 SRC 	=	src/organized.c	\
 			src/create/create_node.c	\
@@ -23,11 +23,16 @@ SRC 	=	src/organized.c	\
 			src/action/display_list.c	\
 			src/action/len_list.c	\
 			src/action/find_higher_id.c	\
-			src/sorts/tree_id.c	\
+			src/action/compare.c	\
+			src/sorts/tree.c	\
 			src/sorts/tree_type.c	\
 			src/sorts/tree_name.c	\
 			src/sorts/course_prefixe.c	\
 			src/sorts/course_sufixe.c	\
+			src/func_libshell/add.c	\
+			src/func_libshell/del.c	\
+			src/func_libshell/disp.c	\
+			src/func_libshell/sort.c	\
 
 TEST_SRC	=	src/organized.c	\
 				src/create/create_node.c	\
@@ -39,11 +44,16 @@ TEST_SRC	=	src/organized.c	\
 				src/action/display_list.c	\
 				src/action/len_list.c	\
 				src/action/find_higher_id.c	\
-				src/sorts/tree_id.c	\
+				src/action/compare.c	\
+				src/sorts/tree.c	\
 				src/sorts/tree_type.c	\
 				src/sorts/tree_name.c	\
 				src/sorts/course_prefixe.c	\
 				src/sorts/course_sufixe.c	\
+				src/func_libshell/add.c	\
+				src/func_libshell/del.c	\
+				src/func_libshell/disp.c	\
+				src/func_libshell/sort.c	\
 
 OBJ_DIR	=	obj
 

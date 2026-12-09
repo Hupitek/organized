@@ -16,12 +16,16 @@ void destroy_back(linked_list_t **begin)
     if (*begin == NULL)
         return;
     if ((*begin)->next == NULL) {
+        free((*begin)->type);
+        free((*begin)->name);
         free(*begin);
         *begin = NULL;
         return;
     }
     while (current->next->next != NULL)
         current = current->next;
+    free(current->type);
+    free(current->name);
     free(current->next);
     current->next = NULL;
 }

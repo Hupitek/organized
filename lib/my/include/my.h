@@ -61,5 +61,6 @@ int my_putsnbr_base(short int nbr, char const *base);
 int mini_printf(const char *format, ...);
 int my_putstr_error(char const *str);
 int my_strcharlen(char *str, char end);
+int my_array_len(char **array);
 
 #endif // MY_H

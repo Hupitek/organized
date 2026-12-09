@@ -10,31 +10,32 @@
 #include "struct_linked_list.h"
 #include "struct_tree.h"
 #include "func_organized.h"
+#include "return_macro.h"
 
 static
-void fill_tree(tree_t **begin, linked_list_t *node)
+void fill_tree(tree_t **begin, linked_list_t *node, char **args)
 {
     tree_t *current = *begin;
 
     while (current != NULL) {
-        if (node->id < current->node->id && current->left == NULL) {
+        if (compare(node, current, args, 0) == 0 && current->left == NULL) {
             current->left = create_leef(node);
             return;
         }
-        if (node->id < current->node->id && current->left != NULL) {
+        if (compare(node, current, args, 0) == 0 && current->left != NULL) {
             current = current->left;
         }
-        if (node->id > current->node->id && current->right == NULL) {
+        if (compare(node, current, args, 1) == 0 && current->right == NULL) {
             current->right = create_leef(node);
             return;
         }
-        if (node->id > current->node->id && current->right != NULL) {
+        if (compare(node, current, args, 1) == 0 && current->right != NULL) {
             current = current->right;
         }
     }
 }
 
-void tree_id(linked_list_t **begin, int course)
+void tree(linked_list_t **begin, char **args)
 {
     linked_list_t *current = *begin;
     tree_t *tree = NULL;
@@ -44,11 +45,8 @@ void tree_id(linked_list_t **begin, int course)
     tree = create_leef(current);
     current = current->next;
     while (current != NULL) {
-        fill_tree(&tree, current);
+        fill_tree(&tree, current, args);
         current = current->next;
     }
-    if (course == 1)
-        course_sufixe(&tree, begin);
-    else
-        course_prefixe(&tree, begin);
+    course_prefixe(&tree, begin);
 }

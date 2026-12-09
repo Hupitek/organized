@@ -8,23 +8,18 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "struct_linked_list.h"
-// #include "libshell/shell.h"
+#include "shell.h"
 #include "return_macro.h"
 #include "func_organized.h"
+#include "struct_organized.h"
 
 int organized(void)
 {
-    linked_list_t *list = NULL;
+    organized_t orga;
 
-    list = create_node("WIRE", "usb", 6);
-    if (list == NULL)
-        return ERROR_EXIT;
-    put_back(&list, "SENSOR", "thermal sensor", 4);
-    put_back(&list, "DEVICES", "radios", 12);
-    display_list(list);
-    printf("----------------------------\n");
-    tree_name(&list, 0);
-    display_list(list);
+    orga.list = NULL;
+    orga.id = 0;
+    workshop_shell(&orga);
     return SUCCESS_EXIT;
 }
 
