@@ -18,7 +18,6 @@ void fill_tree(tree_t **begin, linked_list_t *node, char **args)
     tree_t *current = *begin;
 
     while (current != NULL) {
-        printf("compare: %d && left: %p && right: %p\n", compare(node, current, args, 0), current->left, current->right);
         if (compare(node, current, args, 0) == 0 && current->left == NULL) {
             current->left = create_leef(node);
             return;

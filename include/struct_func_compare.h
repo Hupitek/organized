@@ -11,8 +11,8 @@
     #include "struct_tree.h"
 
 typedef struct func_compare_s {
-    int(*func)(linked_list_t *node, tree_t *leef, int r);
-    char *type;
+    int (*func)(linked_list_t *a, linked_list_t *b);
+    char *name;
 } func_compare_t;
 
 #endif /* !STRUCT_FUNC_COMPARE_H_ */

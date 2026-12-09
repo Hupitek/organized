@@ -16,12 +16,12 @@
 int check_type(char *type)
 {
     char *tab[] = {
-    "ACTUATOR", 
-    "DEVICE",
-    "PROCESSOR",
-    "SENSOR",
-    "WIRE",
-    NULL};
+        "ACTUATOR",
+        "DEVICE",
+        "PROCESSOR",
+        "SENSOR",
+        "WIRE",
+        NULL};
 
     for (int i = 0; tab[i] != NULL; i++) {
         if (my_strcmp(type, tab[i]) == 0)
@@ -37,7 +37,7 @@ int add(organized_t *orga, char **args)
     for (int i = 0; args[i] != NULL && args[i + 1] != NULL; i += 2) {
         if (check_type(args[i]) == ERROR_EXIT)
             return ERROR_EXIT;
-        put_back(&orga->list, args[i], args[i + 1], orga->id);
+        put_front(&orga->list, args[i], args[i + 1], orga->id);
         orga->id += 1;
     }
     return SUCCESS_EXIT;

@@ -33,7 +33,7 @@ linked_list_t *get_leef(tree_t **begin)
     tree_t *current = *begin;
     tree_t *leef = NULL;
 
-    if (current->left == NULL || current->right == NULL)
+    if (current->left == NULL)
         return one_leef(begin);
     while (current->left != NULL) {
         leef = current;
@@ -54,10 +54,8 @@ void course_prefixe(tree_t **tree, linked_list_t **begin_list)
         return;
     first = get_leef(tree);
     current = first;
-    // printf("left: %p && right: %p\n", (*tree)->left, (*tree)->right);
     while (*tree != NULL) {
         current->next = get_leef(tree);
-        // printf("test: %s\n", current->name);
         current = current->next;
     }
     current->next = NULL;

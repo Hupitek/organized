@@ -15,20 +15,15 @@ LDLIBS   = 	-lmy -lshell
 
 SRC 	=	src/organized.c	\
 			src/create/create_node.c	\
-			src/create/put_back.c	\
+			src/create/put_front.c	\
 			src/create/create_leef.c	\
 			src/destroy/destroy_first.c	\
 			src/destroy/destroy_back.c	\
 			src/destroy/destroy_in_list.c	\
 			src/action/display_list.c	\
-			src/action/len_list.c	\
-			src/action/find_higher_id.c	\
 			src/action/compare.c	\
 			src/sorts/tree.c	\
-			src/sorts/tree_type.c	\
-			src/sorts/tree_name.c	\
 			src/sorts/course_prefixe.c	\
-			src/sorts/course_sufixe.c	\
 			src/func_libshell/add.c	\
 			src/func_libshell/del.c	\
 			src/func_libshell/disp.c	\
@@ -36,20 +31,15 @@ SRC 	=	src/organized.c	\
 
 TEST_SRC	=	src/organized.c	\
 				src/create/create_node.c	\
-				src/create/put_back.c	\
+				src/create/put_front.c	\
 				src/create/create_leef.c	\
 				src/destroy/destroy_first.c	\
 				src/destroy/destroy_back.c	\
 				src/destroy/destroy_in_list.c	\
 				src/action/display_list.c	\
-				src/action/len_list.c	\
-				src/action/find_higher_id.c	\
 				src/action/compare.c	\
 				src/sorts/tree.c	\
-				src/sorts/tree_type.c	\
-				src/sorts/tree_name.c	\
 				src/sorts/course_prefixe.c	\
-				src/sorts/course_sufixe.c	\
 				src/func_libshell/add.c	\
 				src/func_libshell/del.c	\
 				src/func_libshell/disp.c	\
