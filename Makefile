@@ -16,22 +16,34 @@ LDLIBS   = 	-lmy
 SRC 	=	src/organized.c	\
 			src/create/create_node.c	\
 			src/create/put_back.c	\
+			src/create/create_leef.c	\
 			src/destroy/destroy_first.c	\
 			src/destroy/destroy_back.c	\
 			src/destroy/destroy_in_list.c	\
 			src/action/display_list.c	\
 			src/action/len_list.c	\
 			src/action/find_higher_id.c	\
+			src/sorts/tree_id.c	\
+			src/sorts/tree_type.c	\
+			src/sorts/tree_name.c	\
+			src/sorts/course_prefixe.c	\
+			src/sorts/course_sufixe.c	\
 
 TEST_SRC	=	src/organized.c	\
 				src/create/create_node.c	\
 				src/create/put_back.c	\
+				src/create/create_leef.c	\
 				src/destroy/destroy_first.c	\
 				src/destroy/destroy_back.c	\
 				src/destroy/destroy_in_list.c	\
 				src/action/display_list.c	\
 				src/action/len_list.c	\
 				src/action/find_higher_id.c	\
+				src/sorts/tree_id.c	\
+				src/sorts/tree_type.c	\
+				src/sorts/tree_name.c	\
+				src/sorts/course_prefixe.c	\
+				src/sorts/course_sufixe.c	\
 
 OBJ_DIR	=	obj
 
@@ -71,7 +83,7 @@ $(OBJ_DIR)/%.o: src/%.c
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
-debug: fclean $(OBJ)
+debug: $(OBJ)
 	@echo "${BLUE}=========================${NC}"
 	@echo "${CYAN}  Compilation complete   ${NC}"
 	@echo "${BLUE}=========================${NC}"

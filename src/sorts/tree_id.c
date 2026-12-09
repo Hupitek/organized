@@ -34,7 +34,7 @@ void fill_tree(tree_t **begin, linked_list_t *node)
     }
 }
 
-void tree_int(linked_list_t **begin)
+void tree_id(linked_list_t **begin, int course)
 {
     linked_list_t *current = *begin;
     tree_t *tree = NULL;
@@ -47,4 +47,8 @@ void tree_int(linked_list_t **begin)
         fill_tree(&tree, current);
         current = current->next;
     }
+    if (course == 1)
+        course_sufixe(&tree, begin);
+    else
+        course_prefixe(&tree, begin);
 }

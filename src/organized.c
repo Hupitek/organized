@@ -16,14 +16,14 @@ int organized(void)
 {
     linked_list_t *list = NULL;
 
-    list = create_node("WIRE", "usb", 1);
+    list = create_node("WIRE", "usb", 6);
     if (list == NULL)
         return ERROR_EXIT;
-    put_back(&list, "SENSOR", "thermal sensor", 2);
-    put_back(&list, "DEVICES", "radios", 3);
+    put_back(&list, "SENSOR", "thermal sensor", 4);
+    put_back(&list, "DEVICES", "radios", 12);
     display_list(list);
-    destroy_in_list(&list, 2);
-    printf("test\n");
+    printf("----------------------------\n");
+    tree_name(&list, 0);
     display_list(list);
     return SUCCESS_EXIT;
 }
