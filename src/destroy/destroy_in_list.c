@@ -21,6 +21,13 @@ void display_element(linked_list_t *node)
     mini_printf(" deleted.\n");
 }
 
+void free_temp(linked_list_t *temp)
+{
+    free(temp->name);
+    free(temp->type);
+    free(temp);
+}
+
 int destroy_in_list(linked_list_t **begin, int id)
 {
     linked_list_t *current = *begin;
@@ -40,8 +47,6 @@ int destroy_in_list(linked_list_t **begin, int id)
     temp = current->next;
     current->next = current->next->next;
     display_element(temp);
-    free(temp->name);
-    free(temp->type);
-    free(temp);
+    free_temp(temp);
     return SUCCESS_EXIT;
 }
