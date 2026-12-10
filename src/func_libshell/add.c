@@ -33,11 +33,15 @@ int check_type(char *type)
 
 int add(organized_t *orga, char **args)
 {
+    if (my_array_len(args) == 0)
+        return ERROR_EXIT;
     if ((my_array_len(args)) % 2 != 0 && my_array_len(args) > 1)
         return ERROR_EXIT;
     for (int i = 0; args[i] != NULL && args[i + 1] != NULL; i += 2) {
         if (check_type(args[i]) == ERROR_EXIT)
             return ERROR_EXIT;
+    }
+    for (int i = 0; args[i] != NULL && args[i + 1] != NULL; i += 2) {
         put_front(&orga->list, args[i], args[i + 1], orga->id);
         orga->id += 1;
     }

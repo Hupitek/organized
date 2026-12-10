@@ -15,8 +15,6 @@
 
 int disp(organized_t *orga, char **args)
 {
-    if (orga->list == NULL)
-        return ERROR_EXIT;
     if (my_array_len(args) == 0) {
         display_list(orga->list);
         return SUCCESS_EXIT;

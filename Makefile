@@ -172,4 +172,4 @@ fclean: clean
 .NOTPARALLEL: re
 re: 	fclean all
 
-.PHONY: all debug codingstyle clean fclean re sudo coverage
+.PHONY: all debug codingstyle clean fclean re sudo

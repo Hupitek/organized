@@ -32,6 +32,8 @@ int check_arg(char *type)
 
 int sort(organized_t *orga, char **args)
 {
+    if (my_array_len(args) == 0)
+        return ERROR_EXIT;
     for (int i = 0; args[i] != NULL; i++) {
         if (check_arg(args[i]) == ERROR_EXIT)
             return ERROR_EXIT;

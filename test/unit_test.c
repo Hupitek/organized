@@ -399,7 +399,7 @@ Test(add, no_arguments, .init = quiet)
     organized_t orga = build_organized();
     char *args[] = {NULL};
 
-    cr_assert_eq(add(&orga, args), SUCCESS_EXIT);
+    cr_assert_eq(add(&orga, args), ERROR_EXIT);
     cr_assert_null(orga.list);
 }
 
@@ -463,7 +463,7 @@ Test(disp, empty_list, .init = quiet)
     organized_t orga = build_organized();
     char *args[] = {NULL};
 
-    cr_assert_eq(disp(&orga, args), ERROR_EXIT);
+    cr_assert_eq(disp(&orga, args), SUCCESS_EXIT);
 }
 
 Test(disp, with_arguments, .init = quiet)
@@ -518,7 +518,7 @@ Test(sort, no_tag, .init = quiet)
     char *args[] = {NULL};
 
     orga.list = build_list();
-    cr_assert_eq(sort(&orga, args), SUCCESS_EXIT);
+    cr_assert_eq(sort(&orga, args), ERROR_EXIT);
 }
 
 Test(sort, by_id, .init = quiet)
