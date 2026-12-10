@@ -41,7 +41,7 @@ void my_swap(int *a, int *b);
 int my_show_word_array(char *const *tab);
 char *my_strdup(char const *src);
 int my_strletter(char const *str);
-int my_str_isalphnum(char const str);
+int my_str_is_alphnum(char const str);
 void my_putfloat(float nb);
 int my_putnbr_base(int nbr, char const *base);
 int my_countnbr_base(int nbr, char const *base);
@@ -62,5 +62,6 @@ int mini_printf(const char *format, ...);
 int my_putstr_error(char const *str);
 int my_strcharlen(char *str, char end);
 int my_array_len(char **array);
+int my_string_is_alphanum(char *string);
 
 #endif // MY_H

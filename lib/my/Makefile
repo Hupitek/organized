@@ -61,6 +61,7 @@ SRC	=	my_compute_power_rec.c		\
 		my_putstr_error.c	\
 		my_strcharlen.c	\
 		my_array_len.c	\
+		my_string_is_alphanum.c	\
 
 OBJ_DIR	=	obj
 
