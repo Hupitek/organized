@@ -143,6 +143,14 @@ tests_run: $(OBJ) $(NAME) unit_tests
 	@echo "${CYAN}    Test run complete    ${NC}"
 	@echo "${BLUE}=========================${NC}"
 
+.NOTPARALLEL: coverage
+coverage: CC = gcc
+coverage: tests_run
+	gcovr .
+	@echo "${BLUE}=========================${NC}"
+	@echo "${CYAN}    Test run complete    ${NC}"
+	@echo "${BLUE}=========================${NC}"
+
 clean:
 	@rm -rf $(OBJ_DIR)
 	@make clean --no-print-directory -C lib/my/

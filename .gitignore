@@ -7,3 +7,5 @@ bootstrap
 val
 *.gcno
 *.gcda
+unit_tests
+test_fonctionel.sh

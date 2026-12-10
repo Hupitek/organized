@@ -24,6 +24,9 @@ jobs:
             - name: make codingstyle
               run: make codingstyle
 
+            - name: tests
+              run: make tests_run
+
             - name: banned functions
               run: ./test/banned_function.sh
 
