@@ -69,94 +69,68 @@ NC	=	\033[0m
 all: 	$(NAME)
 
 $(NAME):	$(OBJ)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}  Compilation complete   ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Compilation"
 	@make --no-print-directory -C lib/my/
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}      Lib complete       ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Lib"
 	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS)
 
 $(OBJ_DIR)/%.o: src/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || echo "${RED}[ KO ]${WHITE} $< ${NC}"
+	@$(CC) $(CFLAGS) -c $< -o $@ && echo "${CYAN}[ OK ]${WHITE} $< ${NC}" || (echo "${RED}[ KO ]${WHITE} $< ${NC}" && exit 1)
 
 .NOTPARALLEL: debug
 debug: CFLAGS += -g
 debug: $(OBJ)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}  Compilation complete   ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Compilation"
 	@make --no-print-directory -C lib/my/
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}      Lib complete       ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Lib"
 	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: codingstyle
 codingstyle: CC = epiclang
 codingstyle: CFLAGS += -Wall -Wextra -Werror
 codingstyle: fclean $(OBJ)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}  Compilation complete   ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Compilation"
 	@make --no-print-directory -C lib/my/
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}      Lib complete       ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Lib"
 	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: fanalyzer
 fanalyzer: CC = gcc -fanalyzer
 fanalyzer: fclean $(OBJ)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}  Compilation complete   ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Compilation"
 	@make --no-print-directory -C lib/my/
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}      Lib complete       ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Lib"
 	@$(CC) -o $(NAME) $(OBJ) $(LDFLAGS) $(LDLIBS) $(GFLAGS)
 
 .NOTPARALLEL: sudo
 sudo:	$(NAME)
 	@sudo chown root $(NAME)
 	@sudo chmod +s $(NAME)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}      Perm complete      ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Perm"
 
 .NOTPARALLEL: unit_tests
 unit_tests: CC = gcc
 unit_tests: $(OBJ) $(NAME)
 	@$(CC) -o $(TEST_NAME) $(TEST_SRC) test/unit_test.c $(CFLAGS) $(LDFLAGS) $(LDLIBS) --coverage -lcriterion
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}   Unit test complete    ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Unit test"
 
 .NOTPARALLEL: tests_run
 tests_run: CC = gcc
 tests_run: $(OBJ) $(NAME) unit_tests
 	@./$(TEST_NAME)
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}    Test run complete    ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Test run"
 
 .NOTPARALLEL: coverage
 coverage: CC = gcc
 coverage: tests_run
 	gcovr .
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}    Test run complete    ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Coverage"
 
 clean:
 	@rm -rf $(OBJ_DIR)
 	@make clean --no-print-directory -C lib/my/
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}     Clean complete      ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Clean"
 
 fclean: clean
 	@rm -rf $(NAME)
@@ -165,9 +139,12 @@ fclean: clean
 	@rm -f *.gcda
 	@rm -f $(TEST_NAME)
 	@make fclean --no-print-directory -C lib/my
-	@echo "${BLUE}=========================${NC}"
-	@echo "${CYAN}     Fclean complete     ${NC}"
-	@echo "${BLUE}=========================${NC}"
+	@make --no-print-directory display_complete param="Fclean"
+
+display_complete:
+	@echo "${BLUE}=======================${NC}"
+	@echo "${CYAN}$(param) complete${NC}"
+	@echo "${BLUE}=======================${NC}"
 
 .NOTPARALLEL: re
 re: 	fclean all

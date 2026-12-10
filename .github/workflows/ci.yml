@@ -9,6 +9,7 @@ on:
 jobs:
     build:
         if: ${{ github.repository != VARS.ORGANIZED_EPITECH_REPO }}
+        name: Building project
 
         runs-on: ubuntu-latest
 
@@ -17,11 +18,12 @@ jobs:
 
         steps:
             - uses: actions/checkout@v7
+              name: Clone repository
 
-            - name: make
+            - name: Compiling project
               run: make
 
-            - name: make codingstyle
+            - name: Checking coding style
               run: make codingstyle
 
             - name: tests
@@ -32,6 +34,7 @@ jobs:
 
     mirror:
         needs: [build]
+        name: Push into mirror repository
 
         runs-on: ubuntu-latest
 
