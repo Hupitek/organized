@@ -25,10 +25,3 @@ int organized(void)
         destroy_back(&orga.list);
     return SUCCESS_EXIT;
 }
-
-int main(void)
-{
-    if (organized() == ERROR_EXIT)
-        return ERROR_EXIT;
-    return SUCCESS_EXIT;
-}

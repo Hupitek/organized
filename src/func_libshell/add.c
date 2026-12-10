@@ -13,6 +13,7 @@
 #include "struct_organized.h"
 #include "return_macro.h"
 
+static
 int check_type(char *type)
 {
     char *tab[] = {

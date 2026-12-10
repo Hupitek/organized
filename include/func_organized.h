@@ -20,5 +20,6 @@ int destroy_in_list(linked_list_t **begin, int id);
 void tree(linked_list_t **begin, char **args);
 void course_prefixe(tree_t **tree, linked_list_t **begin_list);
 int compare(linked_list_t *node, tree_t *leef, char **arg, int r);
+int organized(void);
 
 #endif //!FUNC_ORGANIZED_H

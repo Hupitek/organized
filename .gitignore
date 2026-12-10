@@ -5,3 +5,5 @@ test_perso
 libmy.a
 bootstrap
 val
+*.gcno
+*.gcda

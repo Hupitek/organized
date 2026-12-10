@@ -14,6 +14,7 @@ LDFLAGS  = 	-Llib/my -L./libshell
 LDLIBS   = 	-lmy -lshell
 
 SRC 	=	src/organized.c	\
+			src/main.c	\
 			src/create/create_node.c	\
 			src/create/put_front.c	\
 			src/create/create_leef.c	\

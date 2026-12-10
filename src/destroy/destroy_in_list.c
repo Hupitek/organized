@@ -29,6 +29,7 @@ int destroy_in_list(linked_list_t **begin, int id)
     if (id < 0 || *begin == NULL)
         return ERROR_EXIT;
     if ((*begin)->id == id) {
+        display_element(*begin);
         destroy_first(begin);
         return SUCCESS_EXIT;
     }
