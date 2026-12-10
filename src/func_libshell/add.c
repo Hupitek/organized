@@ -40,8 +40,6 @@ int add(organized_t *orga, char **args)
     for (int i = 0; args[i] != NULL && args[i + 1] != NULL; i += 2) {
         if (check_type(args[i]) == ERROR_EXIT)
             return ERROR_EXIT;
-        if (my_string_is_alphanum(args[i + 1]) == 0)
-            return ERROR_EXIT;
     }
     for (int i = 0; args[i] != NULL && args[i + 1] != NULL; i += 2) {
         put_front(&orga->list, args[i], args[i + 1], orga->id);
