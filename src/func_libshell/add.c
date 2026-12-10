@@ -33,7 +33,7 @@ int check_type(char *type)
 
 int add(organized_t *orga, char **args)
 {
-    if (my_array_len(args) == 0)
+    if (my_array_len(args) < 2)
         return ERROR_EXIT;
     if ((my_array_len(args)) % 2 != 0 && my_array_len(args) > 1)
         return ERROR_EXIT;
