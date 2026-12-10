@@ -20,7 +20,8 @@ int del(organized_t *orga, char **args)
     for (int i = 0; args[i] != NULL; i++) {
         if (my_getnbr(args[i]) == 0 && args[i][0] != '0')
             return ERROR_EXIT;
-        destroy_in_list(&orga->list, my_getnbr(args[i]));
+        if (destroy_in_list(&orga->list, my_getnbr(args[i])) == ERROR_EXIT)
+            return ERROR_EXIT;
     }
     return SUCCESS_EXIT;
 }

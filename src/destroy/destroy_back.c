@@ -24,8 +24,8 @@ void destroy_back(linked_list_t **begin)
     }
     while (current->next->next != NULL)
         current = current->next;
-    free(current->type);
-    free(current->name);
+    free(current->next->type);
+    free(current->next->name);
     free(current->next);
     current->next = NULL;
 }

@@ -16,5 +16,7 @@ void destroy_first(linked_list_t **begin)
     if (*begin == NULL)
         return;
     *begin = (*begin)->next;
+    free(temp->name);
+    free(temp->type);
     free(temp);
 }

@@ -4,3 +4,4 @@ test_perso
 *.o
 libmy.a
 bootstrap
+val
